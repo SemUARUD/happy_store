@@ -1,0 +1,198 @@
+/* --- Нові стилі для анімованого лого --- */
+#intro-logo {
+    position: fixed; /* Поверх всього */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f9f9f9; /* Колір фону анімації */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 1000; /* Над усім */
+    font-family: 'Georgia', serif;
+    transition: opacity 1s ease-out; /* Для плавного зникнення */
+}
+
+.logo-letter {
+    font-size: 8em; /* Великі букви */
+    font-weight: bold;
+    color: #333;
+    position: relative;
+    transition: transform 1s ease-out, opacity 0.5s ease-out; /* Анімація */
+}
+
+.logo-h {
+    transform: translateX(0px); /* Початкова позиція H */
+}
+
+.logo-s {
+    transform: translateX(0px); /* Початкова позиція S */
+}
+
+/* Стан після анімації (додається JavaScript'ом) */
+.logo-h.animated {
+    transform: translateX(-100px); /* H від'їжджає ліворуч */
+}
+.logo-s.animated {
+    transform: translateX(100px); /* S від'їжджає праворуч */
+}
+
+.logo-full-text {
+    position: absolute; /* Позиціонуємо по центру */
+    font-size: 3em;
+    font-weight: normal;
+    color: #555;
+    opacity: 0; /* Початково прихований */
+    transform: translateY(20px); /* З'являється знизу */
+    transition: opacity 1s ease-in 0.5s, transform 1s ease-in 0.5s; /* Анімація з затримкою */
+}
+
+.logo-full-text.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Класи для приховування/показу контенту --- */
+.hidden {
+    display: none;
+}
+.visible-content {
+    display: block;
+}
+
+
+/* --- Існуючі базові налаштування --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Шапка та Підвал --- */
+.header, .footer {
+    background-color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.header h1 {
+    font-size: 2.5em; /* Задаємо базовий розмір для ПК */
+    margin: 0.5em 0;
+}
+
+.main-content h2 {
+    font-size: 2em; /* Задаємо базовий розмір для ПК */
+    text-align: center;
+    margin-bottom: 1em;
+}
+
+.footer {
+    border-top: 1px solid #eee;
+    border-bottom: none;
+    margin-top: 40px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* --- Адаптивна сітка Меню (Стиль "Katana") --- */
+.menu-grid-container {
+    display: grid;
+    /* Магія адаптивності: 
+       Створює колонки шириною мінімум 300px.
+       На мобільному буде 1 колонка автоматично.
+    */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px; /* Відстань між картками */
+}
+
+/* --- Стиль Картки --- */
+.menu-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Обрізає фото, що вилазить */
+    transition: transform 0.2s ease-in-out;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px); /* Ефект при наведенні */
+}
+
+.menu-item img {
+    width: 100%;
+    height: 200px; /* Фіксована висота фото */
+    object-fit: cover; /* Фото заповнює блок, не розтягуючись */
+    display: block;
+}
+
+.menu-item-content {
+    padding: 20px;
+}
+
+.menu-item h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.4em;
+    color: #222;
+}
+
+.menu-item-description {
+    font-size: 0.95em;
+    color: #666;
+    margin-bottom: 15px;
+    min-height: 40px; /* Щоб картки були однакової висоти */
+}
+
+.menu-item-price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #000;
+}
+
+
+/* ===============================================
+   НОВИЙ БЛОК: АДАПТАЦІЯ ДЛЯ МОБІЛЬНИХ 
+===============================================
+*/
+@media (max-width: 600px) {
+
+    /* Зменшуємо шрифти анімації лого */
+    .logo-letter {
+        font-size: 5em; 
+    }
+    .logo-full-text {
+        font-size: 2em;
+    }
+    .logo-h.animated {
+        transform: translateX(-60px); /* Зменшуємо розліт */
+    }
+    .logo-s.animated {
+        transform: translateX(60px); /* Зменшуємо розліт */
+    }
+
+    /* Зменшуємо відступи контейнера */
+    .container {
+        padding: 15px;
+    }
+
+    /* Зменшуємо шрифти заголовків сайту */
+    .header h1 {
+        font-size: 1.8em; /* Було 2.5em */
+    }
+    .header p {
+        font-size: 0.9em;
+    }
+
+    .main-content h2 {
+        font-size: 1.5em; /* Було 2em */
+    }
+}

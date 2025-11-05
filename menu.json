@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Еспресо",
+      "description": "Класична міцна кава, 100% арабіка",
+      "price": "45 грн",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQabHgtv-80lzKuEhnoI3hJCnXJC5FqSSK5FA&s"
+    },
+    {
+      "id": 2,
+      "name": "Чізкейк 'Нью-Йорк'",
+      "description": "Ніжний вершковий чізкейк на пісочній основі",
+      "price": "95 грн",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnfFvE7DNDLxwwc_3uDFgLUcx85WR_svgojQ&s"
+    },
+    {
+      "id": 3,
+      "name": "Капучино",
+      "description": "Еспресо, молоко та ніжна молочна пінка",
+      "price": "60 грн",
+      "image": "https://img06.rl0.ru/afisha/e1200x1200i/daily.afisha.ru/uploads/images/6/54/65453565841446b7b22d95a272648e1d.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Круасан з мигдалем",
+      "description": "Свіжоспечений листковий круасан з мигдалевим кремом",
+      "price": "75 грн",
+      "image": "https://molokoferma.com.ua/wp-content/uploads/2020/06/Kruasan_mygdalnyi-01.jpg"
+    }
+  ]
+}
