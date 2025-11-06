@@ -1,198 +1,204 @@
 /* --- Нові стилі для анімованого лого --- */
 #intro-logo {
-    position: fixed; /* Поверх всього */
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #f9f9f9; display: flex; justify-content: center;
+    align-items: center; overflow: hidden; z-index: 1000;
+    font-family: 'Georgia', serif; transition: opacity 1s ease-out;
+}
+.logo-letter {
+    font-size: 8em; font-weight: bold; color: #333; position: relative;
+    transition: transform 1s ease-out, opacity 0.5s ease-out;
+}
+.logo-h { transform: translateX(0px); }
+.logo-s { transform: translateX(0px); }
+.logo-h.animated { transform: translateX(-100px); }
+.logo-s.animated { transform: translateX(100px); }
+.logo-full-text {
+    position: absolute; font-size: 3em; font-weight: normal; color: #555;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 1s ease-in 0.5s, transform 1s ease-in 0.5s;
+}
+.logo-full-text.visible { opacity: 1; transform: translateY(0); }
+.hidden { display: none; }
+.visible-content { display: block; }
+
+/* --- Базові налаштування --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0; background-color: #f9f9f9; color: #333;
+}
+.container {
+    max-width: 1200px; margin: 0 auto; padding: 20px;
+}
+
+/* ===============================================
+ НОВІ СТИЛІ: Сайдбар, Бургер, Накладка
+===============================================
+*/
+
+/* --- Іконка "Бургер" --- */
+.menu-toggle-btn {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 8px;
+    cursor: pointer;
+    z-index: 1051; /* Поверх сайдбару */
+}
+.menu-toggle-btn span {
+    width: 100%;
+    height: 3px;
+    background-color: #333;
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+/* Анімація "хрестик" для бургера */
+.menu-toggle-btn.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.menu-toggle-btn.open span:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle-btn.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+
+/* --- Виїзна Панель (Сайдбар) --- */
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px; /* Ширина панелі */
+    height: 100%;
+    background-color: #ffffff;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    transform: translateX(-100%); /* Схована за замовчуванням */
+    transition: transform 0.3s ease-in-out;
+    z-index: 1050;
+    padding-top: 80px; /* Відступ зверху */
+}
+#sidebar.visible {
+    transform: translateX(0); /* Показати панель */
+}
+.sidebar-title {
+    padding: 0 20px;
+    font-size: 1.5em;
+    color: #000;
+}
+#sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+#sidebar li a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 1.1em;
+    border-bottom: 1px solid #f0f0f0;
+}
+#sidebar li a:hover {
+    background-color: #f9f9f9;
+}
+
+/* --- Накладка (Overlay) --- */
+#overlay {
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #f9f9f9; /* Колір фону анімації */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    z-index: 1000; /* Над усім */
-    font-family: 'Georgia', serif;
-    transition: opacity 1s ease-out; /* Для плавного зникнення */
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden; /* Сховано */
+    transition: opacity 0.3s ease-in-out, visibility 0.3s;
+    z-index: 1049; /* Нижче за сайдбар, але вище за контент */
 }
-
-.logo-letter {
-    font-size: 8em; /* Великі букви */
-    font-weight: bold;
-    color: #333;
-    position: relative;
-    transition: transform 1s ease-out, opacity 0.5s ease-out; /* Анімація */
-}
-
-.logo-h {
-    transform: translateX(0px); /* Початкова позиція H */
-}
-
-.logo-s {
-    transform: translateX(0px); /* Початкова позиція S */
-}
-
-/* Стан після анімації (додається JavaScript'ом) */
-.logo-h.animated {
-    transform: translateX(-100px); /* H від'їжджає ліворуч */
-}
-.logo-s.animated {
-    transform: translateX(100px); /* S від'їжджає праворуч */
-}
-
-.logo-full-text {
-    position: absolute; /* Позиціонуємо по центру */
-    font-size: 3em;
-    font-weight: normal;
-    color: #555;
-    opacity: 0; /* Початково прихований */
-    transform: translateY(20px); /* З'являється знизу */
-    transition: opacity 1s ease-in 0.5s, transform 1s ease-in 0.5s; /* Анімація з затримкою */
-}
-
-.logo-full-text.visible {
+#overlay.visible {
     opacity: 1;
-    transform: translateY(0);
+    visibility: visible; /* Показати */
 }
-
-/* --- Класи для приховування/показу контенту --- */
-.hidden {
-    display: none;
-}
-.visible-content {
-    display: block;
-}
-
-
-/* --- Існуючі базові налаштування --- */
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    margin: 0;
-    background-color: #f9f9f9;
-    color: #333;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-/* --- Шапка та Підвал --- */
-.header, .footer {
-    background-color: #fff;
-    text-align: center;
-    padding: 20px 0;
-    border-bottom: 1px solid #eee;
-}
-
-.header h1 {
-    font-size: 2.5em; /* Задаємо базовий розмір для ПК */
-    margin: 0.5em 0;
-}
-
-.main-content h2 {
-    font-size: 2em; /* Задаємо базовий розмір для ПК */
-    text-align: center;
-    margin-bottom: 1em;
-}
-
-.footer {
-    border-top: 1px solid #eee;
-    border-bottom: none;
-    margin-top: 40px;
-    font-size: 0.9em;
-    color: #555;
-}
-
-/* --- Адаптивна сітка Меню (Стиль "Katana") --- */
-.menu-grid-container {
-    display: grid;
-    /* Магія адаптивності: 
-       Створює колонки шириною мінімум 300px.
-       На мобільному буде 1 колонка автоматично.
-    */
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 25px; /* Відстань між картками */
-}
-
-/* --- Стиль Картки --- */
-.menu-item {
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    overflow: hidden; /* Обрізає фото, що вилазить */
-    transition: transform 0.2s ease-in-out;
-}
-
-.menu-item:hover {
-    transform: translateY(-5px); /* Ефект при наведенні */
-}
-
-.menu-item img {
-    width: 100%;
-    height: 200px; /* Фіксована висота фото */
-    object-fit: cover; /* Фото заповнює блок, не розтягуючись */
-    display: block;
-}
-
-.menu-item-content {
-    padding: 20px;
-}
-
-.menu-item h3 {
-    margin: 0 0 10px 0;
-    font-size: 1.4em;
-    color: #222;
-}
-
-.menu-item-description {
-    font-size: 0.95em;
-    color: #666;
-    margin-bottom: 15px;
-    min-height: 40px; /* Щоб картки були однакової висоти */
-}
-
-.menu-item-price {
-    font-size: 1.3em;
-    font-weight: bold;
-    color: #000;
-}
-
 
 /* ===============================================
-   НОВИЙ БЛОК: АДАПТАЦІЯ ДЛЯ МОБІЛЬНИХ 
+ ОНОВЛЕНІ СТИЛІ: Шапка
+===============================================
+*/
+.header {
+    background-color: #fff;
+    text-align: center;
+    padding: 10px 0; /* Зменшили відступ */
+    border-bottom: 1px solid #eee;
+}
+/* Новий контейнер для вирівнювання бургера та заголовку */
+.header-container {
+    display: flex;
+    justify-content: space-between; /* Розносить елементи по боках */
+    align-items: center;
+}
+.header h1 {
+    font-size: 1.8em; /* Зменшили шрифт H1 */
+    margin: 0;
+}
+
+/* --- Існуючі стилі (без змін) --- */
+.main-content h2 {
+    font-size: 2em; text-align: center; margin-bottom: 1em;
+}
+.footer {
+    border-top: 1px solid #eee; border-bottom: none;
+    margin-top: 40px; font-size: 0.9em; color: #555; text-align: center;
+}
+.menu-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+.menu-item {
+    background-color: #ffffff; border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden; transition: transform 0.2s ease-in-out;
+}
+.menu-item:hover { transform: translateY(-5px); }
+.menu-item img {
+    width: 100%; height: 200px; object-fit: cover; display: block;
+}
+.menu-item-content { padding: 20px; }
+.menu-item h3 {
+    margin: 0 0 10px 0; font-size: 1.4em; color: #222;
+}
+.menu-item-description {
+    font-size: 0.95em; color: #666; margin-bottom: 15px; min-height: 40px;
+}
+.menu-item-price {
+    font-size: 1.3em; font-weight: bold; color: #000;
+}
+
+/* ===============================================
+ АДАПТАЦІЯ ДЛЯ МОБІЛЬНИХ (Оновлено)
 ===============================================
 */
 @media (max-width: 600px) {
+    /* Анімація лого */
+    .logo-letter { font-size: 5em; }
+    .logo-full-text { font-size: 2em; }
+    .logo-h.animated { transform: translateX(-60px); }
+    .logo-s.animated { transform: translateX(60px); }
 
-    /* Зменшуємо шрифти анімації лого */
-    .logo-letter {
-        font-size: 5em; 
-    }
-    .logo-full-text {
-        font-size: 2em;
-    }
-    .logo-h.animated {
-        transform: translateX(-60px); /* Зменшуємо розліт */
-    }
-    .logo-s.animated {
-        transform: translateX(60px); /* Зменшуємо розліт */
-    }
+    .container { padding: 15px; }
 
-    /* Зменшуємо відступи контейнера */
-    .container {
-        padding: 15px;
-    }
-
-    /* Зменшуємо шрифти заголовків сайту */
+    /* Шапка */
     .header h1 {
-        font-size: 1.8em; /* Було 2.5em */
+        font-size: 1.3em; /* Ще зменшили для мобільних */
     }
-    .header p {
-        font-size: 0.9em;
-    }
+    
+    .main-content h2 { font-size: 1.5em; }
 
-    .main-content h2 {
-        font-size: 1.5em; /* Було 2em */
-    }
+    /* Сайдбар */
+    #sidebar { width: 250px; } /* Трохи вужчий на мобільних */
 }

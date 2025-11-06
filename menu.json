@@ -5,28 +5,54 @@
       "name": "Еспресо",
       "description": "Класична міцна кава, 100% арабіка",
       "price": "45 грн",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQabHgtv-80lzKuEhnoI3hJCnXJC5FqSSK5FA&s"
+      "image": "data:image/jpeg;base64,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",
+      "category": "Напої",
+      "isTop": false
     },
     {
       "id": 2,
       "name": "Чізкейк 'Нью-Йорк'",
-      "description": "Ніжний вершковий чізкейк на пісочній основі",
+      "description": "Ніжний вершковий чізкейк",
       "price": "95 грн",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnfFvE7DNDLxwwc_3uDFgLUcx85WR_svgojQ&s"
+      "image": "https://la-torta.ua/content/uploads/images/12-cake.jpg",
+      "category": "Солодощі",
+      "isTop": true
     },
     {
       "id": 3,
       "name": "Капучино",
-      "description": "Еспресо, молоко та ніжна молочна пінка",
+      "description": "Еспресо, молоко та ніжна пінка",
       "price": "60 грн",
-      "image": "https://img06.rl0.ru/afisha/e1200x1200i/daily.afisha.ru/uploads/images/6/54/65453565841446b7b22d95a272648e1d.jpg"
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNC5BzTQn7ZkPJE7L0OHZ8klF8wH0uDDS9Kg&s",
+      "category": "Напої",
+      "isTop": false
     },
     {
       "id": 4,
-      "name": "Круасан з мигдалем",
-      "description": "Свіжоспечений листковий круасан з мигдалевим кремом",
-      "price": "75 грн",
-      "image": "https://molokoferma.com.ua/wp-content/uploads/2020/06/Kruasan_mygdalnyi-01.jpg"
+      "name": "Шаурма 'Фірмова'",
+      "description": "Курка, соус, свіжі овочі у лаваші",
+      "price": "130 грн",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrWoDKnxYuxv0adMfSyc50x_7I8QDA3VYCWQ&s",
+      "category": "Шаурма",
+      "isTop": true
+    },
+    {
+      "id": 5,
+      "name": "Хотдог 'Баварський'",
+      "description": "Велика сосиска, гірчиця, солоний огірок",
+      "price": "90 грн",
+      "image": "https://zavernulli.com.ua/files/product/2/3/2/232_s.jpg",
+      "category": "Ходоги",
+      "isTop": false
+    },
+    {
+      "id": 6,
+      "name": "Coca-Cola",
+      "description": "0.5л, холодна",
+      "price": "40 грн",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtIOX-o9YlcHjBCCYEoyivzPykcDOpFAB0fw&s",
+      "category": "Напої",
+      "isTop": false
     }
   ]
 }

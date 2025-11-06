@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Кафе "Happy Store" - Наше Меню</title>
-    
     <link rel="stylesheet" href="style.css">
-    
     <script src="app.js" defer></script>
 </head>
 <body>
@@ -19,16 +17,36 @@
 
     <div id="main-content-wrapper" class="hidden"> 
 
+        <nav id="sidebar">
+            <h3 class="sidebar-title">Наше Меню</h3>
+            <ul>
+                <li><a href="#" class="category-link" data-category="top">🔥 Гарячі Позиції</a></li>
+                <li><a href="#" class="category-link" data-category="all">Всі смаколики</a></li>
+                <li><a href="#" class="category-link" data-category="Шаурма">🌯 Шаурма</a></li>
+                <li><a href="#" class="category-link" data-category="Ходоги">🌭 Ходоги</a></li>
+                <li><a href="#" class="category-link" data-category="Напої">🥤 Напої</a></li>
+                <li><a href="#" class="category-link" data-category="Солодощі">🍰 Шось солодке</a></li>
+            </ul>
+        </nav>
+
+        <div id="overlay"></div>
+
         <header class="header">
-            <div class="container">
-                <h1>Кафе "Happy Store"</h1>
-                <p>Найсмачніша кава та десерти у місті!</p>
+            <div class="container header-container">
+                <button id="menu-toggle" class="menu-toggle-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <h1>"Happy Store"</h1>
+                <div style="width: 40px;"></div> 
             </div>
         </header>
 
         <main class="main-content">
             <div class="container">
-                <h2>Наше Меню</h2>
+                <h2 id="menu-title">Топ Позиції</h2>
                 
                 <div id="menu-grid" class="menu-grid-container">
                     </div>
@@ -37,11 +55,13 @@
 
         <footer class="footer">
             <div class="container">
-                <p><strong>Адреса:</strong> Урвенна, Рівненська область, 35715</p>
+                <p><strong>Адреса:</strong> вул. Шкільна, 1, Здолбунів</p>
                 <p><strong>Години роботи:</strong> 09:00 - 21:00 (Щодня)</p>
                 <p><strong>Телефон:</strong> +380 99 123 4567</p>
             </div>
         </footer>
 
-    </div> </body>
+    </div> 
+
+</body>
 </html>
